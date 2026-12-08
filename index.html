@@ -557,6 +557,14 @@ body.mvp-on{overflow:hidden}
 .tsqh{margin:16px 0}.tsnota{background:var(--rubric-soft);border-radius:10px;padding:8px 12px;font-size:.92rem}
 .tsnav{justify-content:space-between;gap:10px;margin:14px 0 4px}.tsnav .btn{flex:1;font-size:.9rem;padding:10px 12px}
 @media (max-width:420px){.nvpic.lg{width:104px}.nvgrid{grid-template-columns:1fr 1fr;gap:10px}}
+
+/* Ritual oficial */
+.brlist{display:flex;flex-direction:column;gap:8px;margin:8px 0}
+.brrow{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;color:var(--ink);text-decoration:none}
+.brok{color:var(--ok);font-weight:800;flex:none}.brt{flex:1;min-width:0;font-weight:600;line-height:1.3}
+.bra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bra .pill{text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--rubric);font-weight:700}
+.brrow .arrow{color:var(--rubric)}
+ul.clean{margin:0;padding-left:18px}ul.clean li{margin:6px 0;line-height:1.5}
 </style>
 <style id="skin">
 /* Identidad Sagrado Corazón: vino, oro y crema; títulos en Cormorant Garamond */
@@ -702,7 +710,7 @@ const MODS = [
   ]},
   secs:[
     {h:"Antes", li:["Llega 15 minutos antes y avisa al coordinador.","Manos y uñas limpias; sin perfume fuerte ni accesorios que estorben.","Participa en toda la Misa desde tu lugar."]},
-    {h:"Durante", li:["Acércate cuando lo indique tu parroquia, con recogimiento.","Recibe la Comunión del sacerdote y luego el copón de sus manos. No lo tomas tú del altar ni del sagrario.","No agregues palabras a la fórmula, ni el nombre de la persona.","El fiel puede comulgar de pie o de rodillas, en la boca o en la mano (RS 90-92)."]},
+    {h:"Durante", li:["Acércate cuando lo indique tu parroquia, con recogimiento.","Recibe la Comunión del sacerdote y luego el copón de sus manos. No lo tomas tú del altar ni del sagrario.","No agregues palabras a la fórmula, ni el nombre de la persona.","El fiel puede comulgar de pie o de rodillas. En la Arquidiócesis de Monterrey la forma habitual es en la boca; en la mano solo si la persona la pide por sí misma y de forma correcta (Breve Ritual SAPAL)."]},
     {h:"Si algo pasa", li:["<b>Se cae una hostia:</b> recógela de inmediato con reverencia, consúmela o apártala, y avisa al sacerdote.","<b>Se derrama la Sangre:</b> cubre con el purificador y avisa; el lugar se lava (OGMR 280).","<b>Alguien se la lleva sin comulgar:</b> pídele con amabilidad que la consuma ahí.","<b>Se acaban las hostias:</b> regresa al altar o pide más al sacerdote.","<b>Te sobran:</b> llévalas al sacerdote o al altar."]},
     {h:"Al terminar", li:["Regresa el vaso sagrado como se indique.","Purifica tus dedos en el purificador o en el vasito de ablución.","La purificación de los vasos corresponde al sacerdote, diácono o acólito instituido (OGMR 279)."]}
   ],
@@ -711,12 +719,12 @@ const MODS = [
     {q:"¿Qué fórmula dices al dar la hostia?", o:["El Cuerpo de Cristo","Recibe a Cristo, hermano","Cuerpo de Cristo, Juan","Toma y come"], why:"Sin agregar nada. El fiel responde: Amén."},
     {q:"Alguien recibe en la mano y se aleja sin comulgar. ¿Qué haces?", o:["Le pido con amabilidad que la consuma ahí","Lo ignoro","Lo regaño en voz alta","Sigo como si nada"], why:"Con discreción. Si se aleja, avisa al sacerdote."},
     {q:"Se cae una hostia al piso. ¿Qué haces?", o:["La recojo de inmediato con reverencia, la consumo o la aparto y aviso al sacerdote","La dejo para el final","La vuelvo a meter al copón sin decir nada","Sigo dando la Comunión y la olvido"], why:"Es Cristo. Marca el lugar para que se limpie."},
-    {q:"¿Cómo puede comulgar el fiel?", o:["De pie o de rodillas, en la boca o en la mano","Solo de pie","Solo de rodillas","Solo en la mano"], why:"RS 90-92. Nunca se niega la Comunión por la postura."}
+    {q:"¿Cómo puede comulgar el fiel?", o:["De pie o de rodillas; en la boca, o en la mano si la pide correctamente","Solo de pie","Solo de rodillas","Solo en la mano"], why:"Nunca se niega la Comunión por la postura. En Monterrey la forma habitual es en la boca (Breve Ritual SAPAL)."}
   ]},
 { t:"La Comunión a los enfermos", s:"El rito en casa y los cuidados",
   lead:"Llevar la Comunión a un enfermo es llevarle a Cristo y el cariño de la comunidad. El texto oficial está en el Ritual de la Pastoral de los Enfermos; tu parroquia te lo dará.",
   secs:[
-    {h:"Antes de salir", li:["Ten la lista y avisa a la familia de tu visita.","Recibe las hostias como indique tu párroco y colócalas en la teca, dentro de su bolsa.","Ve directo: sin mandados ni paradas en el camino."]},
+    {h:"Antes de salir", li:["Ten la lista y avisa a la familia de tu visita.","Recibe las hostias como indique tu párroco y colócalas en la teca, dentro de su bolsa.","Ve directo: sin mandados ni paradas en el camino.","Lleva un corporal pequeño y un purificador. Al llegar, extiende el corporal en una mesa y pon la teca cerrada encima.","Nunca guardes copia de la llave del sagrario: pídela en la sacristía y regrésala.","Si sobra una hostia, consúmela en la última casa y enjuaga la teca."]},
     {h:"Al llegar", li:["Pide una mesita con mantel blanco y, si se puede, una vela, un crucifijo y un vaso con agua."]}
   ],
   rite:{h:"Rito ordinario (esquema)", steps:[
@@ -736,7 +744,7 @@ const MODS = [
   key:"Como laico no bendices al enfermo como el sacerdote: invocas la bendición para todos.",
   quiz:[
     {q:"De camino a casa del enfermo con la Comunión…", o:["Voy directo, sin paradas ni mandados","Paso al súper rápido","Dejo la teca en el carro mientras hago algo","Platico con todos en el camino"], why:"Llevas a Cristo: el camino también es oración."},
-    {q:"¿Qué haces con las hostias que sobran?", o:["Las regreso al sagrario el mismo día","Las guardo en mi casa","Se las dejo a la familia para mañana","Las guardo en la teca hasta la próxima semana"], why:"Nunca se guardan fuera del sagrario."},
+    {q:"Visitaste a todos tus enfermos y sobró una hostia en la teca. ¿Qué haces?", o:["La consumo con reverencia en la última casa","La guardo en mi casa","Se la dejo a la familia para mañana","La guardo en la teca hasta la próxima semana"], why:"Toma solo las que vas a necesitar. Si sobra alguna, consúmela en la última visita, enjuaga la teca con un poco de agua y sécala con el purificador (Breve Ritual SAPAL). Nunca se guarda fuera del sagrario."},
     {q:"¿Cómo concluye el rito un ministro laico?", o:["Invoca la bendición para todos y se santigua él mismo","Bendice al enfermo como el sacerdote","Unge al enfermo con óleo","Le da la absolución"], why:"Bendecir así es propio del ministro ordenado."},
     {q:"El enfermo está grave o pide confesarse. ¿Qué haces?", o:["Aviso al sacerdote de inmediato","Lo confieso yo","Le doy la unción","Espero a la próxima visita"], why:"La Confesión y la Unción solo las da el sacerdote."}
   ]},
@@ -927,10 +935,10 @@ window.addEventListener("popstate",e=>{if(typeof MVP!=="undefined"&&MVP.open){mv
 const GROUPS=[
  {id:"inicio",n:"Inicio",v:["inicio"]},
  {id:"biblia",n:"Biblia",v:["biblia","recursos"],sub:1},
- {id:"descubrir",n:"Descubrir",v:["descubrir","modulos","antes","kits","misa","enfermos","palabra","expo","difuntos","emergencias","rosario","devocionario","bendiciones","examenc","novenas","testigos","musica","juego","lectores","acolitos","coro","tarjetas","situaciones","ordena","examen"]},
+ {id:"descubrir",n:"Descubrir",v:["descubrir","modulos","antes","ritual","kits","misa","enfermos","palabra","expo","difuntos","emergencias","rosario","devocionario","bendiciones","examenc","novenas","testigos","musica","juego","lectores","acolitos","coro","tarjetas","situaciones","ordena","examen"]},
  {id:"parroquia",n:"Parroquia",v:["avisos","rol","calendario","equipo","ministros"],sub:1},
  {id:"yo",n:"Yo",v:["yo","entrar"]}];
-const VNAME={descubrir:"Descubrir",kits:"Kits de servicio",musica:"Música",juego:"Entre Hermanos",lectores:"Lectores",acolitos:"Acólitos",coro:"Coro",yo:"Yo",examenc:"Examen de conciencia",novenas:"Novenas",testigos:"Testigos de la fe",modulos:"Módulos",avisos:"Avisos",biblia:"Biblia",recursos:"Recursos",antes:"Antes de servir",misa:"En la Misa",enfermos:"Enfermos",palabra:"Celebración de la Palabra",expo:"Exposición",difuntos:"Velorios",emergencias:"Emergencias",rosario:"Rosario",devocionario:"Devocionario",tarjetas:"Tarjetas",situaciones:"¿Qué harías?",ordena:"Ordena el rito",examen:"Examen final",equipo:"Avance del equipo",rol:"Rol de servicio",ministros:"Ministros y códigos",entrar:"Mi cuenta",calendario:"Fechas y lecturas",bendiciones:"Bendiciones"};
+const VNAME={descubrir:"Descubrir",ritual:"Ritual oficial",kits:"Kits de servicio",musica:"Música",juego:"Entre Hermanos",lectores:"Lectores",acolitos:"Acólitos",coro:"Coro",yo:"Yo",examenc:"Examen de conciencia",novenas:"Novenas",testigos:"Testigos de la fe",modulos:"Módulos",avisos:"Avisos",biblia:"Biblia",recursos:"Recursos",antes:"Antes de servir",misa:"En la Misa",enfermos:"Enfermos",palabra:"Celebración de la Palabra",expo:"Exposición",difuntos:"Velorios",emergencias:"Emergencias",rosario:"Rosario",devocionario:"Devocionario",tarjetas:"Tarjetas",situaciones:"¿Qué harías?",ordena:"Ordena el rito",examen:"Examen final",equipo:"Avance del equipo",rol:"Rol de servicio",ministros:"Ministros y códigos",entrar:"Mi cuenta",calendario:"Fechas y lecturas",bendiciones:"Bendiciones"};
 const ALLV=GROUPS.flatMap(g=>g.v);
 const groupOf=v=>GROUPS.find(g=>g.v.includes(v));
 const lastIn={};
@@ -1193,9 +1201,9 @@ const MSTEPS=[
  {ph:"Rito de la Comunión", t:"Recibes la Comunión", do:"Sube los escalones del presbiterio. Después de que el sacerdote comulga, recibes la Comunión de sus manos.", who:"El sacerdote dice", say:"El Cuerpo de Cristo.", resp:"Amén.", note:"<b>Nunca te das la Comunión tú mismo.</b> Siempre la recibes del sacerdote.", me:[200,114], pr:[178,112], hl:"altar", path:true},
  {ph:"Rito de la Comunión", t:"Recibes el copón", do:"Recibe el copón, o el cáliz, de manos del sacerdote o del diácono. Sostenlo con las dos manos a la altura del pecho.", note:"<b>No lo tomas tú del altar ni del sagrario</b>, salvo que el sacerdote te lo indique.", me:[200,114], pr:[178,112], hl:"altar"},
  {ph:"Rito de la Comunión", t:"Vas a tu puesto", do:"Baja los escalones con calma y ve al puesto que te asignaron. En el Sagrado Corazón hay tres: al pie del presbiterio en el pasillo central, y frente a los bloques de bancas del lado izquierdo y del lado derecho. Colócate de frente a la fila.", tip:"Si pasas frente al sagrario con el copón en las manos, no haces genuflexión: llevas al Señor.", me:[88,152], pr:[180,148], hl:"aisle", queue:true, path:true},
- {ph:"Rito de la Comunión", t:"Das la Comunión", do:"Levanta un poco la hostia sobre el copón, a la vista de la persona. Espera su respuesta antes de dársela.", who:"Tú dices", say:"El Cuerpo de Cristo.", resp:"Amén.", tip:"Mira a la persona. No agregues palabras ni su nombre. El fiel elige recibirla en la boca o en la mano, de pie o de rodillas.", minis:true, me:[88,152], pr:[180,148], hl:"aisle", queue:true},
+ {ph:"Rito de la Comunión", t:"Das la Comunión", do:"Levanta un poco la hostia sobre el copón, a la vista de la persona. Espera su respuesta antes de dársela.", who:"Tú dices", say:"El Cuerpo de Cristo.", resp:"Amén.", tip:"Mira a la persona. No agregues palabras ni su nombre. En nuestra Arquidiócesis la forma habitual es en la boca; si alguien la pide en la mano y la presenta bien (la mano izquierda sobre la derecha, como un trono), se la das.", minis:true, me:[88,152], pr:[180,148], hl:"aisle", queue:true},
  {ph:"Rito de la Comunión", t:"Regresas el copón", do:"Al terminar tu fila, sube al altar y entrega el copón al sacerdote, o déjalo donde se te indique. Las hostias que sobran se reservan en el sagrario de la capilla del Santísimo.", note:"Llevar el copón al sagrario y purificar los vasos corresponde al sacerdote, al diácono o al acólito instituido (OGMR 163 y 279), salvo que el padre te lo encargue.", me:[200,114], pr:[178,112], hl:"altar", path:true},
- {ph:"Rito de la Comunión", t:"Purificas tus dedos", do:"Si quedaron partículas en tus dedos, purifícalos en el vasito con agua de la credencia, las mesitas del lado izquierdo del altar, y sécalos con el purificador.", tip:"Hazlo con calma y sin llamar la atención.", me:[156,50], pr:[180,58], hl:"cred", path:true},
+ {ph:"Rito de la Comunión", t:"Purificas tus dedos", do:"Después de entregar el copón y hacer genuflexión, ve a la sacristía a purificar tus dedos y lavarte las manos. No lo hagas en el altar ni en la credencia.", note:"Así lo indica el Breve Ritual de la Pastoral Litúrgica de Monterrey (SAPAL). Si tu párroco te indica otra cosa, sigue lo que él diga.", tip:"Hazlo con calma y sin llamar la atención.", me:[24,79], pr:[180,58], hl:"sac", path:true},
  {ph:"Después de la Comunión", t:"Das gracias", do:"Regresa a tu banca, cerca de la capilla del Santísimo. Quédate en silencio dando gracias y participa en la oración después de la comunión.", tip:"Este momento es para ti: acabas de recibir y de servir al Señor.", me:[46,160], pr:[180,58], hl:"pew", path:true},
  {ph:"Ritos de conclusión", t:"Recibes la bendición", do:"Recibe la bendición haciendo la señal de la cruz. Al terminar, si te lo piden, ayuda a recoger. Antes de irte puedes pasar un momento a la capilla del Santísimo a dar gracias.", tip:"Antes de irte, avisa al coordinador si no podrás venir la próxima vez.", me:[180,414], pr:[180,58], hl:"door"}
 ];
@@ -1590,7 +1598,7 @@ const CP_PARTS=[
  ]},
  {n:"Rito de la Comunión", opt:true, note:"Solo si tu párroco te dio el mandato y hay hostias consagradas en una Misa. Si no, pasa directo a los ritos de conclusión.", steps:[
   {t:"Traer el Santísimo", d:"Ve al sagrario, ábrelo, haz genuflexión, toma el copón y colócalo sobre el corporal en el altar. Vuelve a hacer genuflexión.", nt:"Si llevas las hostias en la teca desde la parroquia, colócalas sobre el corporal al llegar a este momento."},
-  {t:"Padre Nuestro", d:"Invita a rezarlo con una monición sencilla. Todos rezan el Padre Nuestro.", nt:"El “Líbranos de todos los males, Señor” es propio de la Misa: omítelo. El saludo de paz es opcional."},
+  {t:"Padre Nuestro", d:"Invita a rezarlo con una monición sencilla. Todos rezan el Padre Nuestro.", nt:"El “Líbranos de todos los males, Señor” es propio de la Misa: omítelo. El saludo de paz es opcional; si lo das, di: “Dense fraternalmente la paz”. No se canta el Cordero de Dios."},
   {t:"Invitación", d:"Toma una hostia y muéstrala a la asamblea sobre el copón.", s:"Este es el Cordero de Dios, que quita el pecado del mundo. Dichosos los invitados a la cena del Señor.", r:"Señor, no soy digno de que entres en mi casa, pero una palabra tuya bastará para sanarme."},
   {t:"Comunión", d:"En esta celebración, al no haber sacerdote, el ministro comulga primero. Después da la Comunión a los fieles.", s:"El Cuerpo de Cristo.", r:"Amén."},
   {t:"Reservar lo que sobra", d:"Regresa al sagrario las hostias que sobren y haz genuflexión antes de cerrar.", nt:"Si la capilla no tiene sagrario, regresa las hostias al sagrario de la parroquia ese mismo día. Nunca las dejes en una casa ni las lleves contigo."},
@@ -1688,7 +1696,7 @@ const EX_PARTS=[
  {n:"Exposición", steps:[
   {t:"Reunión y canto", d:"Reunidos los fieles, comienza un canto eucarístico, por ejemplo “Cantemos al Amor de los amores”. Mientras tanto, el ministro se acerca al altar con sencillez."},
   {t:"Ir al sagrario", d:"Abre el sagrario y haz genuflexión."},
-  {t:"Exponer", d:"<b>Con el copón:</b> sácalo del sagrario y colócalo sobre el corporal en el altar, con la tapa puesta.<br><b>Con la custodia:</b> toma con cuidado la Hostia grande del sagrario, colócala en el viril y pon la custodia sobre el corporal o en el lugar preparado para la exposición.", nt:"Si la custodia va en un lugar alto, que no sea tan elevado que tengas que subirte de forma poco digna. Pide ayuda para prepararlo antes."},
+  {t:"Exponer", d:"<b>Con el copón:</b> sácalo del sagrario y colócalo sobre el corporal en el altar, con la tapa puesta.<br><b>Con la custodia:</b> toma con cuidado la Hostia grande del sagrario, colócala en el viril y pon la custodia sobre el corporal o en el lugar preparado para la exposición.", nt:"Si traes el Santísimo desde otra capilla, ponte el paño de hombros (velo humeral) y que te acompañen con velas encendidas. Si la custodia va en un lugar alto, que no sea tan elevado que tengas que subirte de forma poco digna. Pide ayuda para prepararlo antes."},
   {t:"Adorar", d:"Cierra el sagrario. Baja del altar, haz genuflexión de frente al Santísimo y arrodíllate en tu lugar.", nt:"Si es costumbre y te lo indican, aquí se inciensa la custodia, de rodillas."}
  ]},
  {n:"Adoración", steps:[
@@ -2757,6 +2765,7 @@ const IC={
 const tileSVG=k=>`<svg viewBox="0 0 120 110" aria-hidden="true">${IC[k]||IC.cruz}</svg>`;
 const TILES=[
  {s:"Para servir",t:"Antes de servir",d:"Gracia, ayuno y preparación",ic:"sol",g:["#9b2630","#5a1219"],v:"antes"},
+ {s:"Para servir",t:"Ritual oficial",d:"Arquidiócesis de Monterrey",ic:"libro",g:["#4a6b2a","#1f3310"],v:"ritual"},
  {s:"Para servir",t:"Kits de servicio",d:"Qué llevar según la ocasión",ic:"lista",g:["#2f5d50","#132b25"],v:"kits"},
  {s:"Para servir",t:"En la Misa",d:"Tu recorrido paso a paso",ic:"caliz",g:["#7d1d24","#3b0d12"],v:"misa"},
  {s:"Para servir",t:"Comunión a enfermos",d:"El rito en casa",ic:"casa",g:["#1f6f5c","#0d3a30"],v:"enfermos"},
@@ -3369,6 +3378,41 @@ function vTestigo(k){
  <p class="foot">Texto preparado para la parroquia, pendiente de revisión del Padre.</p>`;
 }
 
+/* ---- RITUAL OFICIAL (Breve Ritual de SAPAL, Arquidiócesis de Monterrey) ---- */
+const BR_BASE="https://sites.google.com/iglesiademonterrey.com/breveritual/";
+const BR_RITOS=[
+ ["Comunión a los enfermos","rito-ordinario-de-la-comunión-a-los-enfermos",true,"enfermos"],
+ ["El Viático","el-viático",true,""],
+ ["Comunión fuera de la Misa (rito breve)","rito-breve-para-distribuir-la-comunión-fuera-de-la-misa",true,""],
+ ["Exposición del Santísimo por un laico","rito-de-la-exposición-de-la-sagrada-eucaristía-por-un-fiel-laico",true,"expo"],
+ ["Celebración dominical en espera de presbítero","rito-de-la-celebración-dominical-y-festiva-en-espera-de-presbítero-dirigi",true,"palabra"],
+ ["Celebración de la Palabra (textos de san Agustín)","un-posible-ritual-para-la-celebración-de-la-palabra-de-dios-basado-en-los",true,""],
+ ["Recomendación del alma en agonía","recomendación-del-alma-en-agonía",true,"emergencias"],
+ ["En el momento de expirar","en-el-momento-de-expirar",true,"emergencias"],
+ ["Bautismo de niños en peligro de muerte","bautismo-de-niños-in-extremis",true,"emergencias"],
+ ["Vigilia de oración por el difunto","vigilia-comunitaria-de-oración-por-el-difunto",true,"difuntos"],
+ ["Rito de las exequias","rito-de-las-exequias",true,""],
+ ["Miércoles de Ceniza","miércoles-de-ceniza",true,""]];
+const BR_MAS=[["Procedimientos para el buen desempeño","procedimientos-litúrgicos-para-el-buen-desempeño"],["Espiritualidad del ministro","espiritualidad"],["Participación de los laicos en la liturgia","naturaleza-de-la-participación-de-los-laicos-en-la-liturgia"],["El ministerio de la Comunión en la historia","el-ministerio-de-la-sagrada-comunión-a-través-de-la-historia"],["Documentos","documentos"]];
+const brUrl=sl=>BR_BASE+encodeURI(sl);
+function vRitual(){
+ return `<div class="eyebrow">Para servir</div><h1 class="pgtitle">Ritual oficial</h1>
+ <p class="lead">El <b>Breve Ritual</b> de la Pastoral Litúrgica de la Arquidiócesis de Monterrey (SAPAL) reúne las celebraciones que puede dirigir un ministro laico nombrado por la autoridad. Es la referencia oficial: si algo de esta app no coincide, sigue el Ritual y lo que te indique tu párroco.</p>
+ <a class="btn red" style="display:block;text-align:center;padding:13px;margin:4px 0 18px" href="${BR_BASE}página-principal" target="_blank" rel="noopener">Abrir el Breve Ritual ↗</a>
+ <h2 style="font-size:1.25rem;margin:18px 0 6px">Lo que puedes celebrar como ministro de la Comunión</h2>
+ <div class="brlist">${BR_RITOS.map(([t,sl,ok,v])=>`<div class="brrow"><span class="brok" aria-hidden="true">✓</span><span class="brt">${t}</span><span class="bra">${v?`<button class="pill" onclick="go('${v}')">En la app</button>`:""}<a class="pill" href="${brUrl(sl)}" target="_blank" rel="noopener">Ritual ↗</a></span></div>`).join("")}</div>
+ <div class="panel" style="margin:16px 0"><h3 style="margin:0 0 8px">Recordatorios clave del Ritual</h3><ul class="clean">
+  <li>En la Misa, <b>subes solo después de que el sacerdote comulga</b>. Si te toca traer el copón del sagrario, ve en el Cordero de Dios.</li>
+  <li><b>No purificas los vasos sagrados.</b> Tus dedos los purificas en la sacristía.</li>
+  <li>La forma habitual de comulgar es <b>en la boca</b>; en la mano, solo si la persona la pide bien.</li>
+  <li>Con los enfermos: <b>teca colgada al pecho</b>, ve directo, nunca la dejes en el carro, y nunca dejes el Santísimo en una casa.</li>
+  <li>En la Exposición <b>no das la bendición</b> con el Santísimo: terminas con las alabanzas.</li>
+  <li>En hospitales, pide permiso al capellán; tu credencial debe decir el hospital.</li></ul></div>
+ <h2 style="font-size:1.25rem;margin:18px 0 6px">Para formarte más</h2>
+ <div class="brlist">${BR_MAS.map(([t,sl])=>`<a class="brrow" href="${brUrl(sl)}" target="_blank" rel="noopener"><span class="brt">${t}</span><span class="arrow">↗</span></a>`).join("")}</div>
+ <div class="panel" style="margin:16px 0"><h3 style="margin:0 0 6px">Tu credencial</h3><p style="margin:0">La credencial de ministro que da la Arquidiócesis dice el año en que es válida. Cuando se acerque el fin de año, pregunta a tu párroco cómo renovarla. Si vas a llevar la Comunión a un hospital, pide que lo anoten en tu credencial.</p></div>
+ <p class="muted" style="font-size:.9rem">Secretariado Arquidiocesano de Pastoral Litúrgica (SAPAL) · Av. Hidalgo 748 Pte., Centro, Monterrey · Tel. 81 8375 0128 · <a href="https://www.pastoralliturgicamty.org" target="_blank" rel="noopener">pastoralliturgicamty.org</a></p>`;
+}
 /* ---- YO ---- */
 let YO={reflOpen:false};
 function vYo(){
@@ -4269,7 +4313,7 @@ function tourEnd(goTo){
 }
 function tourMaybe(){let seen=false;try{seen=!!localStorage.getItem("escuela-tour")||!!localStorage.getItem("escuela-codigo");}catch(e){}if(!seen&&!(ME&&ME.id))setTimeout(()=>tourShow(0),600);}
 
-const VIEWS={kits:()=>vKits(),musica:()=>vMusica(),juego:()=>vJuego(),lectores:()=>vGuia('lectores'),acolitos:()=>vGuia('acolitos'),coro:()=>vGuia('coro'),descubrir:()=>vDescubrir(),yo:()=>vYo(),examenc:()=>vExamenc(),novenas:()=>vNovenas(),testigos:()=>vTestigos(),avisos:()=>vAvisos(),biblia:()=>vBiblia(),recursos:()=>vRecursos(),antes:()=>vAntes(),inicio:()=>vInicio(),modulos:()=>vModulos(),misa:()=>vMisa(),enfermos:()=>vEnfermos(),palabra:()=>vPalabra(),expo:()=>vExpo(),difuntos:()=>vDifuntos(),emergencias:()=>vEmerg(),rosario:()=>vRosario(),devocionario:()=>vDevoc(),tarjetas:()=>vTarjetas(),situaciones:()=>vSit(),ordena:()=>vOrd(),examen:()=>vExam(),equipo:()=>vEquipo(),rol:()=>vRol(),entrar:()=>vEntrar(),ministros:()=>vMinistros(),calendario:()=>vCalendario(),bendiciones:()=>vBendic()};
+const VIEWS={ritual:()=>vRitual(),kits:()=>vKits(),musica:()=>vMusica(),juego:()=>vJuego(),lectores:()=>vGuia('lectores'),acolitos:()=>vGuia('acolitos'),coro:()=>vGuia('coro'),descubrir:()=>vDescubrir(),yo:()=>vYo(),examenc:()=>vExamenc(),novenas:()=>vNovenas(),testigos:()=>vTestigos(),avisos:()=>vAvisos(),biblia:()=>vBiblia(),recursos:()=>vRecursos(),antes:()=>vAntes(),inicio:()=>vInicio(),modulos:()=>vModulos(),misa:()=>vMisa(),enfermos:()=>vEnfermos(),palabra:()=>vPalabra(),expo:()=>vExpo(),difuntos:()=>vDifuntos(),emergencias:()=>vEmerg(),rosario:()=>vRosario(),devocionario:()=>vDevoc(),tarjetas:()=>vTarjetas(),situaciones:()=>vSit(),ordena:()=>vOrd(),examen:()=>vExam(),equipo:()=>vEquipo(),rol:()=>vRol(),entrar:()=>vEntrar(),ministros:()=>vMinistros(),calendario:()=>vCalendario(),bendiciones:()=>vBendic()};
 function render(){
   renderUser();
   const g0=groupOf(view); const g=g0||{id:"",v:[view]}; if(g0) lastIn[g.id]=view;
