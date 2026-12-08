@@ -565,6 +565,17 @@ body.mvp-on{overflow:hidden}
 .bra{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}.bra .pill{text-decoration:none;cursor:pointer;border:1px solid var(--line);background:var(--paper);color:var(--rubric);font-weight:700}
 .brrow .arrow{color:var(--rubric)}
 ul.clean{margin:0;padding-left:18px}ul.clean li{margin:6px 0;line-height:1.5}
+
+/* Misiones */
+.warn-note{background:var(--rubric-soft);border-left:4px solid var(--rubric);border-radius:10px;padding:10px 14px;margin:8px 0 12px;line-height:1.5}
+.misbody{padding:4px 14px 14px}.misbody h4{margin:12px 0 4px;font-size:1.02rem}
+.mislec{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.mislrow{display:flex;align-items:center;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.misl{font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--gold);font-weight:700;width:78px;flex:none}.misr{flex:1;font-weight:600;line-height:1.3}
+.mislrow .pill{cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--rubric);font-weight:700}
+.mischk{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);line-height:1.4}.mischk:last-child{border-bottom:0}
+.mischk input{width:20px;height:20px;flex:none;margin-top:1px;accent-color:var(--rubric)}
+.mischk input:checked+span{text-decoration:line-through;color:var(--muted)}
 </style>
 <style id="skin">
 /* Identidad Sagrado Corazón: vino, oro y crema; títulos en Cormorant Garamond */
@@ -935,10 +946,10 @@ window.addEventListener("popstate",e=>{if(typeof MVP!=="undefined"&&MVP.open){mv
 const GROUPS=[
  {id:"inicio",n:"Inicio",v:["inicio"]},
  {id:"biblia",n:"Biblia",v:["biblia","recursos"],sub:1},
- {id:"descubrir",n:"Descubrir",v:["descubrir","modulos","antes","ritual","kits","misa","enfermos","palabra","expo","difuntos","emergencias","rosario","devocionario","bendiciones","examenc","novenas","testigos","musica","juego","lectores","acolitos","coro","tarjetas","situaciones","ordena","examen"]},
+ {id:"descubrir",n:"Descubrir",v:["descubrir","modulos","antes","ritual","misiones","kits","misa","enfermos","palabra","expo","difuntos","emergencias","rosario","devocionario","bendiciones","examenc","novenas","testigos","musica","juego","lectores","acolitos","coro","tarjetas","situaciones","ordena","examen"]},
  {id:"parroquia",n:"Parroquia",v:["avisos","rol","calendario","equipo","ministros"],sub:1},
  {id:"yo",n:"Yo",v:["yo","entrar"]}];
-const VNAME={descubrir:"Descubrir",ritual:"Ritual oficial",kits:"Kits de servicio",musica:"Música",juego:"Entre Hermanos",lectores:"Lectores",acolitos:"Acólitos",coro:"Coro",yo:"Yo",examenc:"Examen de conciencia",novenas:"Novenas",testigos:"Testigos de la fe",modulos:"Módulos",avisos:"Avisos",biblia:"Biblia",recursos:"Recursos",antes:"Antes de servir",misa:"En la Misa",enfermos:"Enfermos",palabra:"Celebración de la Palabra",expo:"Exposición",difuntos:"Velorios",emergencias:"Emergencias",rosario:"Rosario",devocionario:"Devocionario",tarjetas:"Tarjetas",situaciones:"¿Qué harías?",ordena:"Ordena el rito",examen:"Examen final",equipo:"Avance del equipo",rol:"Rol de servicio",ministros:"Ministros y códigos",entrar:"Mi cuenta",calendario:"Fechas y lecturas",bendiciones:"Bendiciones"};
+const VNAME={descubrir:"Descubrir",ritual:"Ritual oficial",misiones:"Misiones en la sierra",kits:"Kits de servicio",musica:"Música",juego:"Entre Hermanos",lectores:"Lectores",acolitos:"Acólitos",coro:"Coro",yo:"Yo",examenc:"Examen de conciencia",novenas:"Novenas",testigos:"Testigos de la fe",modulos:"Módulos",avisos:"Avisos",biblia:"Biblia",recursos:"Recursos",antes:"Antes de servir",misa:"En la Misa",enfermos:"Enfermos",palabra:"Celebración de la Palabra",expo:"Exposición",difuntos:"Velorios",emergencias:"Emergencias",rosario:"Rosario",devocionario:"Devocionario",tarjetas:"Tarjetas",situaciones:"¿Qué harías?",ordena:"Ordena el rito",examen:"Examen final",equipo:"Avance del equipo",rol:"Rol de servicio",ministros:"Ministros y códigos",entrar:"Mi cuenta",calendario:"Fechas y lecturas",bendiciones:"Bendiciones"};
 const ALLV=GROUPS.flatMap(g=>g.v);
 const groupOf=v=>GROUPS.find(g=>g.v.includes(v));
 const lastIn={};
@@ -1656,6 +1667,7 @@ function vPalabra(){
    <div class="flow">${CP_PARTS.map((p,i)=>`<a href="#cp${i}" class="${p.opt?"opt-part":""}" onclick="event.preventDefault();document.getElementById('cp${i}').scrollIntoView({behavior:'smooth'})"><b>${i+1}</b>${p.n}${p.opt?" (si hay mandato)":""}</a>`).join("")}</div>
    <p class="legend" style="margin-top:10px"><span class="rubric">En rojo, lo que haces.</span> En negrita, lo que dices. R/. es la respuesta de la comunidad.</p>
   </div>
+  <button class="banner" onclick="go('misiones')"><span><b>Misiones del 18 al 22 de diciembre</b>Lecturas, reflexiones y peticiones de cada día.</span><span class="arrow">→</span></button>
   ${mvBtn("palabra")}
   ${parts}
 
@@ -2766,6 +2778,7 @@ const tileSVG=k=>`<svg viewBox="0 0 120 110" aria-hidden="true">${IC[k]||IC.cruz
 const TILES=[
  {s:"Para servir",t:"Antes de servir",d:"Gracia, ayuno y preparación",ic:"sol",g:["#9b2630","#5a1219"],v:"antes"},
  {s:"Para servir",t:"Ritual oficial",d:"Arquidiócesis de Monterrey",ic:"libro",g:["#4a6b2a","#1f3310"],v:"ritual"},
+ {s:"Para servir",t:"Misiones en la sierra",d:"Guion del 18 al 22 de diciembre",ic:"cruz",g:["#5a2a6b","#26102e"],v:"misiones"},
  {s:"Para servir",t:"Kits de servicio",d:"Qué llevar según la ocasión",ic:"lista",g:["#2f5d50","#132b25"],v:"kits"},
  {s:"Para servir",t:"En la Misa",d:"Tu recorrido paso a paso",ic:"caliz",g:["#7d1d24","#3b0d12"],v:"misa"},
  {s:"Para servir",t:"Comunión a enfermos",d:"El rito en casa",ic:"casa",g:["#1f6f5c","#0d3a30"],v:"enfermos"},
@@ -3378,6 +3391,53 @@ function vTestigo(k){
  <p class="foot">Texto preparado para la parroquia, pendiente de revisión del Padre.</p>`;
 }
 
+/* ---- MISIONES DE ADVIENTO: guion para celebrar la Palabra del 18 al 22 de diciembre ---- */
+const MIS_DIAS=[
+ {f:"Viernes 18",d:"Viernes de la III semana de Adviento",lec:[["1ª lectura","Jeremías 23, 5-8","jer",23],["Salmo","Salmo 71 (72)",null,0],["Evangelio","Mateo 1, 18-24","mt",1]],
+  tema:"José dice sí en silencio",ideas:["José tenía un problema muy grande y quería resolverlo sin dañar a María. Dios le habló en sueños y José obedeció sin decir una palabra.","El nombre Jesús quiere decir que Dios salva. Es el Emmanuel: Dios con nosotros."],cierre:"Pregunta: ¿qué problema necesito dejar hoy en manos de Dios, como José?"},
+ {f:"Sábado 19",d:"Sábado de la III semana de Adviento",lec:[["1ª lectura","Jueces 13, 2-7. 24-25","jue",13],["Salmo","Salmo 70 (71)",null,0],["Evangelio","Lucas 1, 5-25","lc",1]],
+  tema:"Para Dios no hay nada imposible",ideas:["Zacarías e Isabel eran ya grandes y no tenían hijos. Llevaban años rezando y Dios los escuchó a su tiempo.","Zacarías dudó y se quedó mudo hasta que nació Juan. A veces el silencio nos ayuda a creer."],cierre:"Compromiso: no dejar de rezar por lo que llevamos años pidiendo."},
+ {f:"Domingo 20",d:"IV Domingo de Adviento (ciclo B)",dom:true,lec:[["1ª lectura","2 Samuel 7, 1-5. 8-12. 14. 16","2sm",7],["Salmo","Salmo 88 (89): “Cantaré eternamente tus misericordias, Señor”",null,0],["2ª lectura","Romanos 16, 25-27","rom",16],["Evangelio","Lucas 1, 26-38","lc",1]],
+  tema:"María dice sí",ideas:["Dios no escogió un palacio: escogió a una joven sencilla de un pueblo pequeño, como los de la sierra.","María no entendía todo, pero confió: “Hágase en mí según tu palabra”.","David quería construirle una casa a Dios, pero es Dios quien viene a vivir con nosotros."],cierre:"Pregunta: ¿a qué me pide Dios que le diga que sí esta Navidad?"},
+ {f:"Lunes 21",d:"Lunes de la IV semana de Adviento",lec:[["1ª lectura","Cantar 2, 8-14, o Sofonías 3, 14-18","cant",2],["Salmo","Salmo 32 (33)",null,0],["Evangelio","Lucas 1, 39-45","lc",1]],
+  tema:"María sale de prisa a ayudar",ideas:["Apenas supo que sería la madre de Jesús, María caminó por la montaña para ayudar a Isabel. Quien lleva a Jesús sale a servir.","El niño saltó de alegría en el vientre de Isabel: Jesús llega y trae alegría."],cierre:"Compromiso: visitar esta semana a alguien que está solo, enfermo o necesitado."},
+ {f:"Martes 22",d:"Martes de la IV semana de Adviento",lec:[["1ª lectura","1 Samuel 1, 24-28","1sm",1],["Cántico","1 Samuel 2, 1. 4-8 (cántico de Ana)","1sm",2],["Evangelio","Lucas 1, 46-56","lc",1]],
+  tema:"El canto de María",ideas:["María alaba a Dios porque mira a los humildes y no se olvida de su pueblo.","Ana le devuelve a Dios el hijo que le pidió: lo que recibimos lo agradecemos con la vida."],cierre:"Para cerrar la misión: den gracias juntos por estos días y recen despacio el Magníficat."}];
+const MIS_PET=["Por la Iglesia, el Papa, nuestro Arzobispo y el Padre Arturo, para que anuncien con alegría que Jesús viene.","Por esta comunidad de la sierra, para que Jesús encuentre en cada casa un corazón preparado.","Por los enfermos y los ancianos, y por quienes los cuidan.","Por los que trabajan el campo y los que viven lejos de su familia, para que esta Navidad vuelvan a casa con bien.","Por las familias que pasan necesidad o están divididas.","Por nuestros difuntos, para que gocen de la luz de Dios."];
+const MIS_LLEVAR=["Teca con su bolsa, colgada al pecho","Corporal y purificador","Leccionario o Biblia con las lecturas marcadas","Crucifijo y dos velas con cerillos","Hojas de cantos de Adviento","Vasito con agua para purificar los dedos","Tu credencial de ministro"];
+const MIS_PADRE=["¿Cuántas hostias llevo y a qué hora paso por ellas y por la llave?","¿La comunidad tiene sagrario para reservarlas estos 5 días? Si no, ¿cómo le hacemos cada día?","¿Qué formulario quiere que use y quién me copia las oraciones colecta de cada día?","¿Hay enfermos a quienes llevar la Comunión?"];
+function misBib(b,c){view="biblia";bibGo(b,c);}
+function misChk(k,el){st.misChk=st.misChk||{};st.misChk[k]=el.checked;save();}
+function vMisiones(){
+ const ck=st.misChk||{};
+ const chk=(k,t)=>`<label class="mischk"><input type="checkbox" ${ck[k]?"checked":""} onchange="misChk('${k}',this)"><span>${t}</span></label>`;
+ return `<div class="eyebrow">Para servir · Adviento 2026</div><h1 class="pgtitle">Misiones en la sierra</h1>
+ <p class="lead">Guion para celebrar la Palabra con Comunión del <b>viernes 18 al martes 22 de diciembre</b>. Funciona sin internet. Color morado, <b>sin Gloria</b>; el <b>domingo 20</b> lleva segunda lectura y Credo.</p>
+ <div class="warn-note"><b>Muy importante:</b> las hostias consagradas nunca se guardan en tu casa ni donde duermas. Pregunta al Padre dónde se reservan estos 5 días y haz solo lo que él te indique.</div>
+ ${BIB.dlDone?"":`<button class="banner" onclick="go('biblia')"><span><b>Antes de subir: descarga la Biblia</b>Así podrás abrir las lecturas sin señal.</span><span class="arrow">→</span></button>`}
+ <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0 6px"><button class="btn red" onclick="go('palabra')">Ver el rito completo</button><button class="btn ghost" onclick="go('ritual')">Ritual oficial</button></div>
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Cada día</h2>
+ ${MIS_DIAS.map((x,i)=>`<details class="part misday" ${i===0?"open":""}><summary><b>${x.f.split(" ")[1]}</b><span>${x.f} · ${x.tema}</span><em>${x.dom?"Domingo":"Feria"}</em></summary>
+  <div class="misbody"><div class="muted">${x.d}</div>
+  <div class="mislec">${x.lec.map(([l,r,b,c])=>`<div class="mislrow"><span class="misl">${l}</span><span class="misr">${r}</span>${b?`<button class="pill" onclick="misBib('${b}',${c})">Abrir</button>`:""}</div>`).join("")}</div>
+  ${x.dom?`<p class="ok-note" style="margin:8px 0">Domingo: segunda lectura, Credo después de la reflexión y la colecta del IV Domingo de Adviento.</p>`:""}
+  <h4>Idea para la reflexión: ${x.tema}</h4><ul class="clean">${x.ideas.map(t=>`<li>${t}</li>`).join("")}</ul><p class="nvpet" style="margin:6px 0 0">${x.cierre}</p></div></details>`).join("")}
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Oración universal</h2>
+ <div class="panel"><p style="margin:0 0 8px">Todos responden: <i>“Escúchanos, Padre.”</i></p><ol style="margin:0;padding-left:20px">${MIS_PET.map(t=>`<li style="margin:6px 0">${t} Roguemos al Señor.</li>`).join("")}</ol><p class="muted" style="margin:8px 0 0">Deja un momento para que la gente diga sus intenciones.</p></div>
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Pregúntale al Padre</h2>
+ <div class="panel">${MIS_PADRE.map((t,i)=>chk("p"+i,t)).join("")}</div>
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Qué llevar</h2>
+ <div class="panel">${MIS_LLEVAR.map((t,i)=>chk("l"+i,t)).join("")}</div>
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Si algo pasa</h2>
+ <div class="panel"><ul class="clean">
+  <li><b>Se cae una hostia:</b> recógela enseguida y consúmela tú.</li>
+  <li><b>Alguien se aleja sin comulgar:</b> pídele con amabilidad que la consuma ahí.</li>
+  <li><b>Alguien no puede comulgar:</b> que cruce los brazos; dile “Que Dios te bendiga”, sin trazarle la cruz.</li>
+  <li><b>Sobran hostias:</b> lo que te indicó el Padre; si no hay sagrario, consúmelas tú y enjuaga la teca.</li>
+  <li><b>Faltan hostias:</b> no las partas si el Padre no te lo indicó; invita a la comunión espiritual.</li>
+  <li><b>Alguien muy grave:</b> avisa al Padre y reza con la familia. Ve a <a href="#" onclick="go('emergencias');return false">Emergencias</a>.</li></ul></div>
+ <p class="muted" style="font-size:.88rem;margin-top:14px">Lecturas según el Leccionario para el Adviento 2026 (ciclo B). Confírmalas con el Leccionario de tu parroquia.</p>`;
+}
 /* ---- RITUAL OFICIAL (Breve Ritual de SAPAL, Arquidiócesis de Monterrey) ---- */
 const BR_BASE="https://sites.google.com/iglesiademonterrey.com/breveritual/";
 const BR_RITOS=[
@@ -4313,7 +4373,7 @@ function tourEnd(goTo){
 }
 function tourMaybe(){let seen=false;try{seen=!!localStorage.getItem("escuela-tour")||!!localStorage.getItem("escuela-codigo");}catch(e){}if(!seen&&!(ME&&ME.id))setTimeout(()=>tourShow(0),600);}
 
-const VIEWS={ritual:()=>vRitual(),kits:()=>vKits(),musica:()=>vMusica(),juego:()=>vJuego(),lectores:()=>vGuia('lectores'),acolitos:()=>vGuia('acolitos'),coro:()=>vGuia('coro'),descubrir:()=>vDescubrir(),yo:()=>vYo(),examenc:()=>vExamenc(),novenas:()=>vNovenas(),testigos:()=>vTestigos(),avisos:()=>vAvisos(),biblia:()=>vBiblia(),recursos:()=>vRecursos(),antes:()=>vAntes(),inicio:()=>vInicio(),modulos:()=>vModulos(),misa:()=>vMisa(),enfermos:()=>vEnfermos(),palabra:()=>vPalabra(),expo:()=>vExpo(),difuntos:()=>vDifuntos(),emergencias:()=>vEmerg(),rosario:()=>vRosario(),devocionario:()=>vDevoc(),tarjetas:()=>vTarjetas(),situaciones:()=>vSit(),ordena:()=>vOrd(),examen:()=>vExam(),equipo:()=>vEquipo(),rol:()=>vRol(),entrar:()=>vEntrar(),ministros:()=>vMinistros(),calendario:()=>vCalendario(),bendiciones:()=>vBendic()};
+const VIEWS={ritual:()=>vRitual(),misiones:()=>vMisiones(),kits:()=>vKits(),musica:()=>vMusica(),juego:()=>vJuego(),lectores:()=>vGuia('lectores'),acolitos:()=>vGuia('acolitos'),coro:()=>vGuia('coro'),descubrir:()=>vDescubrir(),yo:()=>vYo(),examenc:()=>vExamenc(),novenas:()=>vNovenas(),testigos:()=>vTestigos(),avisos:()=>vAvisos(),biblia:()=>vBiblia(),recursos:()=>vRecursos(),antes:()=>vAntes(),inicio:()=>vInicio(),modulos:()=>vModulos(),misa:()=>vMisa(),enfermos:()=>vEnfermos(),palabra:()=>vPalabra(),expo:()=>vExpo(),difuntos:()=>vDifuntos(),emergencias:()=>vEmerg(),rosario:()=>vRosario(),devocionario:()=>vDevoc(),tarjetas:()=>vTarjetas(),situaciones:()=>vSit(),ordena:()=>vOrd(),examen:()=>vExam(),equipo:()=>vEquipo(),rol:()=>vRol(),entrar:()=>vEntrar(),ministros:()=>vMinistros(),calendario:()=>vCalendario(),bendiciones:()=>vBendic()};
 function render(){
   renderUser();
   const g0=groupOf(view); const g=g0||{id:"",v:[view]}; if(g0) lastIn[g.id]=view;
