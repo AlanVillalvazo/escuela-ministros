@@ -946,10 +946,10 @@ window.addEventListener("popstate",e=>{if(typeof MVP!=="undefined"&&MVP.open){mv
 const GROUPS=[
  {id:"inicio",n:"Inicio",v:["inicio"]},
  {id:"biblia",n:"Biblia",v:["biblia","recursos"],sub:1},
- {id:"descubrir",n:"Descubrir",v:["descubrir","modulos","antes","ritual","misiones","kits","misa","enfermos","palabra","expo","difuntos","emergencias","rosario","devocionario","bendiciones","examenc","novenas","testigos","musica","juego","lectores","acolitos","coro","tarjetas","situaciones","ordena","examen"]},
+ {id:"descubrir",n:"Descubrir",v:["descubrir","modulos","antes","ritual","misiones","lectio","kits","misa","enfermos","palabra","expo","difuntos","emergencias","rosario","devocionario","bendiciones","examenc","novenas","testigos","musica","juego","lectores","acolitos","coro","tarjetas","situaciones","ordena","examen"]},
  {id:"parroquia",n:"Parroquia",v:["avisos","rol","calendario","equipo","ministros"],sub:1},
  {id:"yo",n:"Yo",v:["yo","entrar"]}];
-const VNAME={descubrir:"Descubrir",ritual:"Ritual oficial",misiones:"Misiones en la sierra",kits:"Kits de servicio",musica:"Música",juego:"Entre Hermanos",lectores:"Lectores",acolitos:"Acólitos",coro:"Coro",yo:"Yo",examenc:"Examen de conciencia",novenas:"Novenas",testigos:"Testigos de la fe",modulos:"Módulos",avisos:"Avisos",biblia:"Biblia",recursos:"Recursos",antes:"Antes de servir",misa:"En la Misa",enfermos:"Enfermos",palabra:"Celebración de la Palabra",expo:"Exposición",difuntos:"Velorios",emergencias:"Emergencias",rosario:"Rosario",devocionario:"Devocionario",tarjetas:"Tarjetas",situaciones:"¿Qué harías?",ordena:"Ordena el rito",examen:"Examen final",equipo:"Avance del equipo",rol:"Rol de servicio",ministros:"Ministros y códigos",entrar:"Mi cuenta",calendario:"Fechas y lecturas",bendiciones:"Bendiciones"};
+const VNAME={descubrir:"Descubrir",ritual:"Ritual oficial",misiones:"Misiones en la sierra",lectio:"Lectio Divina",kits:"Kits de servicio",musica:"Música",juego:"Entre Hermanos",lectores:"Lectores",acolitos:"Acólitos",coro:"Coro",yo:"Yo",examenc:"Examen de conciencia",novenas:"Novenas",testigos:"Testigos de la fe",modulos:"Módulos",avisos:"Avisos",biblia:"Biblia",recursos:"Recursos",antes:"Antes de servir",misa:"En la Misa",enfermos:"Enfermos",palabra:"Celebración de la Palabra",expo:"Exposición",difuntos:"Velorios",emergencias:"Emergencias",rosario:"Rosario",devocionario:"Devocionario",tarjetas:"Tarjetas",situaciones:"¿Qué harías?",ordena:"Ordena el rito",examen:"Examen final",equipo:"Avance del equipo",rol:"Rol de servicio",ministros:"Ministros y códigos",entrar:"Mi cuenta",calendario:"Fechas y lecturas",bendiciones:"Bendiciones"};
 const ALLV=GROUPS.flatMap(g=>g.v);
 const groupOf=v=>GROUPS.find(g=>g.v.includes(v));
 const lastIn={};
@@ -2791,6 +2791,7 @@ const TILES=[
  {s:"Otros ministerios",t:"Acólitos",d:"Servir en el altar",ic:"cirial",g:["#8c5a1f","#45290a"],v:"acolitos"},
  {s:"Otros ministerios",t:"Coro",d:"Cantos y planeador",ic:"nota",g:["#1f6a7a","#0b333c"],v:"coro"},
  {s:"Para orar",t:"Rosario",d:"Guiado y con voz",ic:"rosario",g:["#0f5c4d","#08302a"],v:"rosario"},
+ {s:"Para orar",t:"Lectio Divina",d:"Con los jóvenes de la misión",ic:"libro",g:["#6b2a3a","#33121b"],v:"lectio"},
  {s:"Para orar",t:"Novenas",d:"Nueve días con tu intención",ic:"vela",g:["#7a4a1f","#3a1f0a"],fn:()=>{NV.k=null;go("novenas");}},
  {s:"Para orar",t:"Testigos de la fe",d:"Santos que nos enseñan a servir",ic:"testigo",g:["#8a5a1f","#3a2408"],fn:()=>{TS.k=null;go("testigos");}},
  {s:"Para orar",t:"Devocionario",d:"Oraciones de siempre",ic:"mano",g:["#8a3b5c","#4a1a30"],v:"devocionario"},
@@ -2835,6 +2836,67 @@ function vExamenc(){
  <div class="dots-row">${EXC.map((_,i)=>`<span class="${i<=EX2.i?"on":""}"></span>`).join("")}</div>
  <div class="panel exc"><div class="phase">Paso ${EX2.i+1} de ${EXC.length}</div><h2>${s[0]}</h2><p>${s[1]}</p>
  <div class="row" style="justify-content:space-between;margin-top:14px"><button class="btn ghost" ${EX2.i?"":"disabled style='opacity:.4'"} onclick="EX2.i--;render()">← Anterior</button>${last?`<button class="btn red" onclick="logAct('exa');addRec('Examen de la noche','examenc');EX2.i=0;go('yo')">Terminé mi examen</button>`:`<button class="btn red" onclick="EX2.i++;render()">Siguiente →</button>`}</div></div>`;
+}
+
+/* ---- Lectio Divina con los jóvenes (misión en la sierra, 18-22 dic 2026) ----
+   Usa el mismo Evangelio de cada día de la sección Misiones. El texto sale de la Biblia de la app (sin internet). */
+const LX_PASOS=[
+ {t:"Preparación",q:"Ven, Espíritu Santo",min:3,h:"Pongan la Biblia abierta y una vela encendida al centro. Hagan un momento de silencio y recen juntos: “Ven, Espíritu Santo, llena los corazones de tus fieles y enciende en ellos el fuego de tu amor.” Puedes agregar: “Abre nuestros oídos para escuchar lo que Jesús nos quiere decir hoy.”"},
+ {t:"Lectura",q:"¿Qué dice el texto?",min:10,h:"Lean el Evangelio en voz alta <b>dos veces</b>, con dos voces distintas y despacio. Después, cada quien dice <b>solo la palabra o frase</b> que más le llamó la atención, sin explicarla. Luego vean juntos lo que pasa en el texto, sin opinar todavía:",k:"lec"},
+ {t:"Meditación",q:"¿Qué me dice Dios a mí?",min:15,h:"Ahora el texto se vuelve espejo. Den unos minutos de silencio para pensar y luego compartan quienes quieran:",k:"med"},
+ {t:"Oración",q:"¿Qué le digo yo a Dios?",min:10,h:"Cada quien le habla a Dios con sus palabras, en voz alta y en corto: gracias, perdón o una petición. Al final de cada oración todos responden: “Te lo pedimos, Señor.”",k:"ora"},
+ {t:"Contemplación",q:"Quedarse con Él",min:5,h:"En silencio total, cada quien repite por dentro la frase del día, sin pensar en nada más. Solo estar con Jesús. Si quieren, pongan música suave.",k:"fr"},
+ {t:"Acción",q:"¿Qué voy a hacer?",min:5,h:"La Palabra se tiene que notar en la vida. Cada quien escoge un compromiso pequeño y concreto para hoy, y lo dice en voz alta. Terminen con un Padre Nuestro y un Ave María tomados de la mano.",k:"acc"}];
+const LX_DIAS=[
+ {f:"Viernes 18",tema:"José dice sí en silencio",ref:"Mateo 1, 18-24",b:"mt",c:1,v:[18,24],fr:"“No temas recibir a María tu esposa” (Mt 1, 20)",
+  lec:["¿Qué problema tenía José?","¿Qué pensaba hacer antes del sueño, y por qué?","¿Qué le dice el ángel y qué hace José al despertar?"],
+  med:["¿Qué planes míos (estudio, trabajo, pareja, familia) no están saliendo como yo quería?","¿Cómo reacciono cuando Dios me cambia los planes?","José no quiso exponer a María. ¿Cómo cuido yo la fama de los demás, también en redes?"],
+  ora:"Pídele a Dios la confianza de José para lo que hoy no entiendes.",acc:"Lleva a la oración una decisión que tengas pendiente antes de tomarla."},
+ {f:"Sábado 19",tema:"Para Dios no hay nada imposible",ref:"Lucas 1, 5-25",b:"lc",c:1,v:[5,25],fr:"“Tu súplica ha sido escuchada” (Lc 1, 13)",
+  lec:["¿Cómo eran Zacarías e Isabel?","¿Qué le anuncia el ángel a Zacarías?","¿Por qué se queda mudo Zacarías?"],
+  med:["¿Qué llevo mucho tiempo pidiéndole a Dios?","¿Sigo creyendo que me escucha, o ya me cansé de pedir?","¿En qué parte de mi vida me cuesta creer que Dios puede actuar?"],
+  ora:"Háblale a Dios de eso que ya habías dejado de pedirle.",acc:"Retoma hoy una oración o una petición que habías abandonado."},
+ {f:"Domingo 20",tema:"María dice sí",ref:"Lucas 1, 26-38",b:"lc",c:1,v:[26,38],fr:"“Séame hecho según tu palabra” (Lc 1, 38)",
+  lec:["¿A dónde manda Dios al ángel y a quién?","¿Qué le pregunta María al ángel?","¿Qué responde María al final?"],
+  med:["María era joven y de un pueblo pequeño. ¿Creo que Dios puede contar conmigo, a mi edad y como soy?","¿Qué me da miedo de decirle que sí a Dios?","María preguntó antes de aceptar. ¿Le hago a Dios mis preguntas con honestidad?"],
+  ora:"Dile a Dios tu propio “aquí estoy”, o cuéntale lo que te da miedo.",acc:"Dile que sí a un servicio concreto: en la misión, en tu casa o en tu parroquia."},
+ {f:"Lunes 21",tema:"María sale de prisa a ayudar",ref:"Lucas 1, 39-45",b:"lc",c:1,v:[39,45],fr:"“Dichosa la que creyó” (Lc 1, 45)",
+  lec:["¿A dónde va María y cómo va?","¿Qué pasa cuando María saluda a Isabel?","¿Qué le dice Isabel a María?"],
+  med:["María subió a la montaña para ayudar, como ustedes a la sierra. ¿A quién me toca visitar o ayudar?","¿Mi presencia les lleva alegría a los demás, o pesadez?","¿Reconozco a Jesús en la gente de esta comunidad?"],
+  ora:"Da gracias por las personas que te han visitado o ayudado cuando más lo necesitabas.",acc:"Visita hoy a alguien de la comunidad que esté solo, enfermo o necesitado."},
+ {f:"Martes 22",tema:"El canto de María",ref:"Lucas 1, 46-56",b:"lc",c:1,v:[46,56],fr:"“En mí obró grandezas el Poderoso” (Lc 1, 49)",
+  lec:["¿Por qué alaba María a Dios?","¿A quiénes levanta Dios y a quiénes baja del trono?","¿Cuánto tiempo se queda María con Isabel?"],
+  med:["¿Qué grandes cosas hizo Dios en mí durante esta misión?","¿Qué me enseñó la gente sencilla de la sierra?","¿En qué me siento autosuficiente, como si no necesitara a Dios?"],
+  ora:"Escribe tu propio Magníficat: tres cosas por las que hoy le das gracias a Dios, y léelo en voz alta.",acc:"Escoge un compromiso para cuando bajes de la sierra, para que la misión siga en tu casa."}];
+const LX_TIPS=["Busca un lugar tranquilo. Siéntense en círculo, con la Biblia y una vela al centro. Celulares en silencio.","Dura unos 50 minutos. Si son más de 8, hagan grupos pequeños y que cada grupo tenga quien guíe.","No es clase ni debate: nadie corrige lo que otro comparte, y nadie está obligado a hablar.","Lo que se comparte en el grupo se queda en el grupo.","Comparte tú primero y en corto: así los demás se animan.","No le tengas miedo al silencio. Ahí también habla Dios.","Antes de subir, abre una vez cada Evangelio aquí para que quede guardado y funcione sin señal."];
+let LX={d:null,open:-1};
+function lxHoy(){const n=new Date();if(n.getFullYear()===2026&&n.getMonth()===11&&n.getDate()>=18&&n.getDate()<=22)return n.getDate()-18;return 0;}
+async function lxLoad(i){const x=LX_DIAS[i],el=document.getElementById("lxText");if(!el)return;
+ try{const j=await bibLoad(x.b);const vs=(j.c[x.c-1]||[]).filter(([n])=>n>=x.v[0]&&n<=x.v[1]);
+  if(LX.d!==i)return;const t=document.getElementById("lxText");if(!t)return;
+  t.innerHTML=vs.map(([n,s])=>`<sup>${n}</sup> ${esc(s)}`).join(" ");LX.say=vs.map(([,s])=>s).join(" ");
+ }catch(e){const t=document.getElementById("lxText");if(t)t.innerHTML=`<span class="muted">No se pudo abrir el texto sin señal. Ábrelo con el botón “Abrir en la Biblia”.</span>`;}}
+function lxLeer(btn){try{if(speechSynthesis.speaking){speechSynthesis.cancel();btn.textContent="Escuchar";return;}
+ if(!LX.say)return;const u=new SpeechSynthesisUtterance(LX.say);const v=rvVoice();if(v)u.voice=v;u.lang=v?v.lang:"es-MX";u.rate=0.9;
+ u.onend=()=>{btn.textContent="Escuchar";};speechSynthesis.speak(u);btn.textContent="Detener";}catch(e){}}
+function lxDia(i){try{speechSynthesis.cancel();}catch(e){}LX.d=i;LX.say="";render();}
+function vLectio(){
+ if(LX.d===null)LX.d=lxHoy();
+ const x=LX_DIAS[LX.d];setTimeout(()=>lxLoad(LX.d),0);
+ const lista=a=>`<ul class="clean">${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
+ return `<div class="eyebrow">Misiones en la sierra · Con los jóvenes</div><h1 class="pgtitle">Lectio Divina</h1>
+ <p class="lead">Escuchar a Dios en su Palabra, en grupo y paso a paso. Cada día usa el <b>mismo Evangelio</b> de la celebración en la comunidad.</p>
+ <div class="row" style="gap:6px;flex-wrap:wrap;margin:10px 0 12px">${LX_DIAS.map((d,i)=>`<button class="${i===LX.d?"btn red":"btn ghost"}" style="padding:8px 12px" onclick="lxDia(${i})">${d.f}</button>`).join("")}</div>
+ <div class="panel"><div class="phase">${x.f} de diciembre · ${x.tema}</div><h2 style="margin:4px 0 8px">${x.ref}</h2>
+  <div id="lxText" style="line-height:1.65;font-size:1.05rem"><span class="muted">Abriendo el Evangelio…</span></div>
+  <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" onclick="lxLeer(this)">Escuchar</button><button class="btn ghost" onclick="misBib('${x.b}',${x.c})">Abrir en la Biblia</button></div>
+  <p class="nvpet" style="margin:12px 0 0">Frase del día: ${x.fr}</p></div>
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Los 6 pasos</h2>
+ ${LX_PASOS.map((p,i)=>`<details class="part misday" ${i===0?"open":""}><summary><b>${i+1}</b><span>${p.t} · ${p.q}</span><em>${p.min} min</em></summary><div class="misbody"><p style="margin:0 0 6px">${p.h}</p>
+  ${p.k==="lec"?lista(x.lec):p.k==="med"?lista(x.med):p.k==="ora"?`<p class="ok-note" style="margin:6px 0">${x.ora}</p>`:p.k==="fr"?`<p class="nvpet" style="margin:6px 0">${x.fr}</p>`:p.k==="acc"?`<p class="ok-note" style="margin:6px 0">Idea: ${x.acc}</p>`:""}</div></details>`).join("")}
+ <h2 style="font-size:1.3rem;margin:20px 0 8px">Para quien guía</h2>
+ <div class="panel">${lista(LX_TIPS)}</div>
+ <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" onclick="go('misiones')">← Misiones en la sierra</button></div>`;
 }
 
 /* Retratos de las novenas: dibujos originales tipo estampa (no son fotos). */
@@ -3415,7 +3477,7 @@ function vMisiones(){
  <p class="lead">Guion para celebrar la Palabra con Comunión del <b>viernes 18 al martes 22 de diciembre</b>. Funciona sin internet. Color morado, <b>sin Gloria</b>; el <b>domingo 20</b> lleva segunda lectura y Credo.</p>
  <div class="warn-note"><b>Muy importante:</b> las hostias consagradas nunca se guardan en tu casa ni donde duermas. Pregunta al Padre dónde se reservan estos 5 días y haz solo lo que él te indique.</div>
  ${BIB.dlDone?"":`<button class="banner" onclick="go('biblia')"><span><b>Antes de subir: descarga la Biblia</b>Así podrás abrir las lecturas sin señal.</span><span class="arrow">→</span></button>`}
- <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0 6px"><button class="btn red" onclick="go('palabra')">Ver el rito completo</button><button class="btn ghost" onclick="go('ritual')">Ritual oficial</button></div>
+ <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0 6px"><button class="btn red" onclick="go('palabra')">Ver el rito completo</button><button class="btn ghost" onclick="go('ritual')">Ritual oficial</button><button class="btn ghost" onclick="go('lectio')">Lectio con los jóvenes</button></div>
  <h2 style="font-size:1.3rem;margin:20px 0 8px">Cada día</h2>
  ${MIS_DIAS.map((x,i)=>`<details class="part misday" ${i===0?"open":""}><summary><b>${x.f.split(" ")[1]}</b><span>${x.f} · ${x.tema}</span><em>${x.dom?"Domingo":"Feria"}</em></summary>
   <div class="misbody"><div class="muted">${x.d}</div>
@@ -4373,7 +4435,7 @@ function tourEnd(goTo){
 }
 function tourMaybe(){let seen=false;try{seen=!!localStorage.getItem("escuela-tour")||!!localStorage.getItem("escuela-codigo");}catch(e){}if(!seen&&!(ME&&ME.id))setTimeout(()=>tourShow(0),600);}
 
-const VIEWS={ritual:()=>vRitual(),misiones:()=>vMisiones(),kits:()=>vKits(),musica:()=>vMusica(),juego:()=>vJuego(),lectores:()=>vGuia('lectores'),acolitos:()=>vGuia('acolitos'),coro:()=>vGuia('coro'),descubrir:()=>vDescubrir(),yo:()=>vYo(),examenc:()=>vExamenc(),novenas:()=>vNovenas(),testigos:()=>vTestigos(),avisos:()=>vAvisos(),biblia:()=>vBiblia(),recursos:()=>vRecursos(),antes:()=>vAntes(),inicio:()=>vInicio(),modulos:()=>vModulos(),misa:()=>vMisa(),enfermos:()=>vEnfermos(),palabra:()=>vPalabra(),expo:()=>vExpo(),difuntos:()=>vDifuntos(),emergencias:()=>vEmerg(),rosario:()=>vRosario(),devocionario:()=>vDevoc(),tarjetas:()=>vTarjetas(),situaciones:()=>vSit(),ordena:()=>vOrd(),examen:()=>vExam(),equipo:()=>vEquipo(),rol:()=>vRol(),entrar:()=>vEntrar(),ministros:()=>vMinistros(),calendario:()=>vCalendario(),bendiciones:()=>vBendic()};
+const VIEWS={ritual:()=>vRitual(),misiones:()=>vMisiones(),lectio:()=>vLectio(),kits:()=>vKits(),musica:()=>vMusica(),juego:()=>vJuego(),lectores:()=>vGuia('lectores'),acolitos:()=>vGuia('acolitos'),coro:()=>vGuia('coro'),descubrir:()=>vDescubrir(),yo:()=>vYo(),examenc:()=>vExamenc(),novenas:()=>vNovenas(),testigos:()=>vTestigos(),avisos:()=>vAvisos(),biblia:()=>vBiblia(),recursos:()=>vRecursos(),antes:()=>vAntes(),inicio:()=>vInicio(),modulos:()=>vModulos(),misa:()=>vMisa(),enfermos:()=>vEnfermos(),palabra:()=>vPalabra(),expo:()=>vExpo(),difuntos:()=>vDifuntos(),emergencias:()=>vEmerg(),rosario:()=>vRosario(),devocionario:()=>vDevoc(),tarjetas:()=>vTarjetas(),situaciones:()=>vSit(),ordena:()=>vOrd(),examen:()=>vExam(),equipo:()=>vEquipo(),rol:()=>vRol(),entrar:()=>vEntrar(),ministros:()=>vMinistros(),calendario:()=>vCalendario(),bendiciones:()=>vBendic()};
 function render(){
   renderUser();
   const g0=groupOf(view); const g=g0||{id:"",v:[view]}; if(g0) lastIn[g.id]=view;
