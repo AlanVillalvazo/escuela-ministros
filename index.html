@@ -1322,6 +1322,7 @@ const MVSRC={
  palabra:()=>({name:"Celebración de la Palabra",start:0,steps:mvParts(CP_PARTS,CP_SC)}),
  expo:()=>({name:"Exposición del Santísimo",start:0,steps:mvParts(EX_PARTS,EX_SC)}),
  emergencias:()=>({name:"Emergencias",start:0,steps:mvParts(BAU.concat(MOR),EM_SC)}),
+ boquillas:()=>({name:"Misión en Boquillas, paso a paso",start:0,steps:BQ}),
  enfermos:()=>({name:"Comunión a los enfermos",start:en.i,steps:ENF,
   onStep:i=>{en.i=i;en.seen.add(i);},after:()=>{if(view==="enfermos"&&document.getElementById("enScene"))enUpdate();}})
 };
@@ -2899,6 +2900,101 @@ function vLectio(){
  <div class="row" style="gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn ghost" onclick="go('misiones')">← Misiones en la sierra</button></div>`;
 }
 
+/* ---- Video: Misión en Boquillas (Kairos), de El Cercado a la sierra, según el Manual del Ministro Adviento 2026 ---- */
+const bqMount=`<path class="obj" d="M8 150 L58 74 L104 150 Z"/><path class="obj" d="M70 150 L136 56 L204 150 Z"/><path class="obj" d="M160 150 L204 90 L236 150 Z"/>`;
+const bqTruck=(x)=>`<rect class="obj" x="${x-62}" y="102" width="82" height="34" rx="4"/><path class="obj" d="M${x+20} 136 L${x+20} 108 L${x+44} 108 L${x+58} 122 L${x+58} 136 Z"/><path class="obj" d="M${x+26} 112 L${x+42} 112 L${x+52} 122 L${x+26} 122 Z"/><circle class="skin" cx="${x+36}" cy="117" r="4"/><circle class="gd" cx="${x+36}" cy="124" r="2.6"/><circle class="obj" cx="${x-38}" cy="140" r="9"/><circle class="obj" cx="${x+38}" cy="140" r="9"/>`;
+const bqSign=(x,t)=>`<line class="l" x1="${x}" y1="150" x2="${x}" y2="96"/><rect class="obj" x="${x-36}" y="74" width="72" height="24" rx="3"/><text class="tm" x="${x}" y="90" text-anchor="middle" style="font-size:11px">${t}</text>`;
+const bqTecaMe=(x,arms)=>P(x,150,"me","stand",arms||"chest")+teca(x,112);
+const BQ=[
+ /* 1. Antes de salir */
+ {ph:"1. Antes de salir",t:"Prepárate tú primero",do:"Antes de cargar maletas, prepara tu corazón. Si puedes, confiésate antes de la misión. Ve con tu credencial de ministro y el Manual del Ministro impreso, porque en la sierra casi no hay señal.",note:"Recuerda el ayuno de una hora antes de comulgar: nada de comida ni bebida, solo agua y medicinas.",
+  sc:()=>ground+P(80,150,"me","kneel","pray")+crossRays(80)+bookH(170,120)+lbl(170,100,"Manual")},
+ {ph:"1. Antes de salir",t:"Arma tu kit",do:"Revisa que lleves todo: la teca con su bolsa, el copón si el Padre te lo da, corporal y purificador, el manutergio, que es la toallita, y un vasito para el agua. También dos velas con cerillos, un crucifijo, el manual marcado en cada día y las hojas de cantos.",tip:"Pon todo en una sola bolsa que solo uses para esto, para que no se revuelva con tus cosas.",
+  sc:()=>ground+table(40,200,112)+teca(70,104)+cloth(92,104,34)+candle(146,111,20)+candle(160,111,20)+crucif(186,111)+bookH(118,94)},
+ {ph:"1. Antes de salir",t:"Habla con el Padre Arturo",do:"En la parroquia de El Cercado, antes de salir, pregúntale al Padre cuántas hostias vas a llevar y dónde se van a guardar en Boquillas. Pregúntale también por la llave del sagrario, qué hacer con las que sobren el último día y si hay enfermos que visitar.",note:"Haz solo lo que el Padre te indique. Tú recibes el encargo del Padre y no lo puedes pasar a nadie más.",
+  sc:()=>ground+church(70)+P(150,150,"me","stand","pray")+P(196,150,"fi","stand","left")+bubble(120,20,110,"¿Cuántas hostias?")},
+ {ph:"1. Antes de salir",t:"Recoge al Santísimo",do:"Frente al sagrario, haz una genuflexión. Pasa a la teca o al copón solo las hostias que te indicó el Padre y deja el sagrario bien cerrado. Pon la teca en su bolsa, colgada al pecho.",note:"Desde este momento llevas a Jesús contigo. Todo lo que sigue se hace con calma y con respeto.",
+  sc:()=>ground+sagrario(70,144)+P(140,150,"me","kneel","pray")+teca(140,100)},
+ /* 2. El camino */
+ {ph:"2. El camino a la sierra",t:"Viaja con el Señor",do:"Súbete a la camioneta con la teca al pecho, de preferencia adelante. El manual pide ir directo, sin paradas en tiendas ni visitas. Dile al grupo de Kairos que va el Santísimo con ustedes, para que el viaje sea en paz.",tip:"Puedes ir rezando en silencio, o invitar al grupo a rezar un misterio del Rosario en el camino.",
+  sc:()=>ground+bqMount+bqTruck(130)},
+ {ph:"2. El camino a la sierra",t:"Nunca lo dejes solo",do:"Si la camioneta se detiene por algo necesario, tú no te separas de la teca. Nunca la dejes en la camioneta, en una mochila o en otro lugar mientras haces otra cosa.",note:"Tú eres el responsable de su traslado y de su seguridad.",
+  sc:()=>ground+bqTruck(90)+bqTecaMe(196)+nosign(70,46)+lbl(70,80,"Nunca solo")},
+ /* 3. Llegada */
+ {ph:"3. Llegada a Boquillas",t:"Primero, el Señor",do:"Al llegar a Boquillas, antes de bajar maletas, lleva al Santísimo directo a la capilla. Haz una genuflexión, déjalo en el sagrario y revisa que quede bien cerrado.",note:"Las hostias nunca se guardan en la casa donde duermes. Si no hay sagrario, haz exactamente lo que te dijo el Padre.",
+  sc:()=>ground+bqSign(40,"Boquillas")+sagrario(150,144)+P(206,150,"me","kneel","pray")},
+ {ph:"3. Llegada a Boquillas",t:"Conoce a la comunidad",do:"Saluda al encargado de la capilla y a la gente. Pregunta a qué hora se reúnen, quién tiene la llave y si hay enfermos o ancianos que no pueden ir a la celebración.",tip:"Apunta en tu manual los nombres y las casas de los enfermos.",
+  sc:()=>ground+church(56)+P(130,150,"me","stand","left")+P(176,150,"fi","stand","pray")+P(212,150,"fi","stand","pray")+bubble(110,16,90,"¡Bienvenidos!")},
+ /* 4. Preparar */
+ {ph:"4. Preparar cada celebración",t:"Reúne a tu equipo de Kairos",do:"Media hora antes de cada celebración, junta a tus compañeros de misión. Tú diriges, pero se reparten el servicio: lectores, cantos, colecta y quien recibe a la gente en la puerta.",tip:"El sábado 19 y el lunes 21 son en la tarde, y el domingo 20 en la mañana, según el manual.",
+  sc:()=>ground+P(60,150,"me","stand","left")+crowd(110,4,"stand","pray")+lbl(160,62,"Equipo Kairos")},
+ {ph:"4. Preparar cada celebración",t:"Escoge y prepara a los lectores",do:"Necesitas un lector para la primera lectura y otro para el salmo. El domingo 20 hace falta uno más para la segunda lectura y otro para las peticiones. El Evangelio lo lees tú.",do2:"Dales el manual abierto en su página y pídeles que lean una vez en voz alta antes de empezar. Al terminar la lectura, el lector dice: Palabra de Dios, y todos responden: Te alabamos, Señor.",tip:"En el salmo, el lector dice la respuesta, la gente la repite, y luego el lector lee cada estrofa.",
+  sc:()=>ground+P(60,150,"me","stand","right")+P(120,150,"fi","stand","chest")+bookH(120,98)+P(180,150,"fi","stand","chest")+bookH(180,98)+lbl(150,40,"Lectores")},
+ {ph:"4. Preparar cada celebración",t:"Ponte de acuerdo con los cantos",do:"Con quien va a cantar, escojan los cantos de entrada, el Aleluya, el de acción de gracias, el himno al Santísimo, el de la paz, el de comunión y el de salida.",note:"En la Celebración de la Palabra no se cantan el Santo ni el Cordero de Dios. Y en Adviento tampoco va el Gloria.",
+  sc:()=>ground+crowd(40,3,"stand","pray")+notas(160,70)+lbl(120,20,"Sin Gloria · Sin Santo · Sin Cordero")},
+ {ph:"4. Preparar cada celebración",t:"Prepara el altar",do:"Pon el mantel, enciende las velas y coloca el crucifijo. Deja el manual en el ambón, abierto en el día. A un lado del altar deja listos el corporal doblado, el purificador, el manutergio y el vasito con agua.",
+  sc:()=>ground+altar(120,108,110,42)+candle(80,104,22)+candle(160,104,22)+crucif(120,104)+cloth(186,100,30)+glass(214,100)},
+ {ph:"4. Preparar cada celebración",t:"Oren juntos antes de empezar",do:"Un minuto antes, recen con el equipo. Pidan al Señor que hable a través de ustedes y que la comunidad lo reciba con alegría.",
+  sc:()=>ground+crowd(36,5,"stand","pray")+crossRays(120)},
+ /* 5. La celebración */
+ {ph:"5. La celebración · Ritos iniciales",t:"Entrada y señal de la cruz",do:"Mientras se canta la entrada, caminas al frente. Al terminar el canto, te persignas con todos.",who:"Tú dices",say:"En el nombre del Padre, y del Hijo, y del Espíritu Santo.",resp:"Amén.",do2:"Luego saludas con sencillez: buenas tardes, o buenos días el domingo.",
+  sc:()=>meAmbo("pray")+bubble(14,16,140,"En el nombre del Padre…")},
+ {ph:"5. La celebración · Ritos iniciales",t:"Introducción y peticiones",do:"Lee del manual la introducción del día. Haz una pequeña pausa y lee la oración. Después invita a la comunidad a decir sus peticiones en voz alta y dales tiempo.",who:"Al final dices",say:"Por todas estas peticiones y por las que llevamos en el corazón, te lo pedimos y te damos gracias, Señor.",
+  sc:()=>meAmbo("left",true)+bubble(14,16,120,"Sus peticiones…")},
+ {ph:"5. La celebración · Ritos iniciales",t:"Acto penitencial",do:"Invita a reconocer los pecados y guarden un momento de silencio. Luego todos rezan juntos el Yo confieso.",who:"Al terminar dices",say:"Dios todopoderoso tenga misericordia de nosotros, perdone nuestros pecados y nos lleve a la vida eterna.",resp:"Amén.",
+  sc:()=>meAmbo("pray")+bubble(14,16,110,"Yo confieso…")},
+ {ph:"5. La celebración · Ritos iniciales",t:"Oración colecta",do:"Di: Oremos, y deja un momento de silencio. Lee la oración colecta del día, que está en el manual. El pueblo responde: Amén.",do2:"Después invita: Pueden tomar asiento.",note:"En Adviento no se dice el Gloria. El manual lo trae el domingo 20: confírmalo con el Padre.",
+  sc:()=>meAmbo("pray",true)+bubble(14,16,72,"Oremos")},
+ {ph:"5. La celebración · Palabra",t:"Primera lectura",do:"Sube el primer lector al ambón y lee despacio y fuerte.",who:"El lector dice",say:"Palabra de Dios.",resp:"Te alabamos, Señor.",
+  sc:()=>pewsL()+P(176,150,"fi","stand","chest")+ambo(176)+bookH(176,103)+lbl(176,24,"Primer lector")},
+ {ph:"5. La celebración · Palabra",t:"Salmo",do:"El segundo lector dice la respuesta del salmo y la gente la repite. Luego lee cada estrofa, y después de cada una todos repiten la respuesta.",tip:"Si alguien del grupo se sabe el salmo cantado, todavía mejor.",
+  sc:()=>pewsL()+P(176,150,"fi","stand","chest")+ambo(176)+bookH(176,103)+bubble(110,16,120,"Repetimos todos…")},
+ {ph:"5. La celebración · Palabra",t:"Domingo 20: segunda lectura",do:"Solo el domingo hay segunda lectura, la carta a los Romanos. La lee el tercer lector y termina igual: Palabra de Dios. Te alabamos, Señor.",
+  sc:()=>pewsL()+P(176,150,"fi","stand","chest")+ambo(176)+bookH(176,103)+lbl(176,24,"Solo el domingo")},
+ {ph:"5. La celebración · Palabra",t:"Aclamación: de pie",do:"Invita a ponerse de pie. Se canta o se dice el Aleluya con el versículo del día, que viene en el manual.",
+  sc:()=>ground+crowd(24,4,"stand","up2")+notas(170,46)+lbl(192,84,"Aleluya")},
+ {ph:"5. La celebración · Palabra",t:"Tú lees el Evangelio",do:"Tú lees el Evangelio en el ambón.",who:"Tú dices",say:"Lectura del santo Evangelio según san Lucas.",resp:"Gloria a ti, Señor.",do2:"Lee despacio, mirando de vez en cuando a la gente. Al terminar:",say2:"Palabra del Señor.",resp2:"Gloria a ti, Señor Jesús.",note:"Tú no dices: El Señor esté con ustedes. Ese saludo es del sacerdote o del diácono.",
+  sc:()=>ground+crowd(18,3,"stand","pray")+P(184,150,"me","stand","chest")+ambo(184)+bookH(184,103)+bubble(14,14,196,"Lectura del santo Evangelio")},
+ {ph:"5. La celebración · Palabra",t:"La reflexión",do:"Di: Pueden tomar asiento. Lee la reflexión que trae el manual para ese día. Si quieres, agrega algo corto, con palabras sencillas y de la vida diaria.",note:"No es una homilía. Tú no presides como el sacerdote: compartes la Palabra con humildad.",
+  sc:()=>meAmbo("left",true)},
+ {ph:"5. La celebración · Palabra",t:"Domingo 20: Credo y peticiones",do:"Solo el domingo, invita a ponerse de pie y recen juntos el Credo. Después, el lector de las peticiones lee la plegaria universal del manual, y todos responden a cada una: Escúchanos, Padre. Tú lees la oración final.",
+  sc:()=>ground+crowd(26,4,"stand","pray")+bubble(120,20,108,"Escúchanos, Padre")},
+ {ph:"5. La celebración · Comunión",t:"Colecta y acción de gracias",do:"Si hay colecta, se hace ahora, con un canto de acción de gracias como Juntos como hermanos. Dos del equipo pasan la canasta.",note:"No le llames ofertorio: eso es propio de la Misa.",
+  sc:()=>meAmbo("pray")+basket(120,124)+notas(40,40)},
+ {ph:"5. La celebración · Comunión",t:"Purifica tus manos y arrodíllense",do:"Te purificas las manos con un poco de agua y las secas con el manutergio. Luego invitas a todos:",who:"Tú dices",say:"Nos ponemos de rodillas para recibir al Santísimo.",do2:"Mientras tanto se canta un himno al Santísimo, como Dios está aquí.",
+  sc:()=>ground+P(80,150,"me","stand","palms")+glass(122,124)+crowd(150,2,"kneel","pray")+notas(150,40)},
+ {ph:"5. La celebración · Comunión",t:"Trae al Santísimo al altar",do:"Ve al sagrario y haz una genuflexión. Extiende el corporal sobre el altar y pon el purificador a un lado. Toma el copón, ponlo sobre el corporal y deja el sagrario cerrado.",
+  sc:()=>ground+sagrario(48,144)+P(104,150,"me","stand","right")+copon(132,90)+arrow(140,170,160)+altar(204,108,52,42)},
+ {ph:"5. La celebración · Comunión",t:"Padre Nuestro y la paz",do:"Invita a ponerse de pie y rezan juntos el Padre Nuestro, como viene en el manual. Luego invitas a la paz.",who:"Tú dices",say:"Ahora, como hijos de Dios, los invito a darnos un signo de paz.",note:"Se puede cantar la paz, pero no se canta el Cordero de Dios.",
+  sc:()=>ground+crowd(20,3,"stand","pray")+P(180,150,"me","stand","pray")+bubble(110,16,120,"Padre nuestro…")},
+ {ph:"5. La celebración · Comunión",t:"Muestra la hostia",do:"Haz una genuflexión. Toma una hostia y muéstrala un poco elevada sobre el copón.",who:"Tú dices",say:"Éste es el Cordero de Dios, que quita el pecado del mundo. Dichosos los invitados a la cena del Señor.",resp:"Señor, yo no soy digno de que entres en mi casa, pero una palabra tuya bastará para sanarme.",tip:"Esta última parte la dices tú junto con el pueblo.",
+  sc:()=>ground+P(80,150,"me","stand","bless")+host(102,74,6)+copon(64,102)+bubble(110,30,124,"Éste es el Cordero…")+crowd(170,2,"stand","pray")},
+ {ph:"5. La celebración · Comunión",t:"Comunión espiritual",do:"Antes de repartir, invita a quienes no puedan comulgar a unirse con la comunión espiritual, y que repitan después de ti la oración del manual. Recuerda que pueden comulgar quienes ya hicieron su Primera Comunión y están en gracia. Pide que hagan una fila por el centro.",
+  sc:()=>ground+P(60,150,"me","stand","left")+crowd(110,4,"stand","chest")+lbl(160,60,"Fila por el centro")},
+ {ph:"5. La celebración · Comunión",t:"Comulga tú primero",do:"Si tú vas a comulgar, dices en secreto:",who:"En voz baja",say:"El Cuerpo de Cristo me guarde para la vida eterna. Amén.",do2:"Y comulgas con respeto.",
+  sc:()=>ground+P(110,150,"me","stand","palms")+host(110,96,5)+copon(160,102)},
+ {ph:"5. La celebración · Comunión",t:"Da la comunión",do:"Toma el copón. A cada persona le muestras la hostia un poco elevada.",who:"Tú dices",say:"El Cuerpo de Cristo.",resp:"Amén.",do2:"Espera a que respondan Amén. Lo habitual es en la boca; si alguien la pide en la mano, que ponga bien sus manos y comulgue frente a ti.",note:"Si alguien llega con los brazos cruzados, dile: Que Dios te bendiga, sin trazarle la cruz. Si alguien se aleja con la hostia, pídele con amabilidad que la consuma ahí.",
+  sc:()=>ground+P(80,150,"me","stand","give")+host(104,94,5)+P(164,150,"fi","stand","palms")+bubble(14,16,124,"El Cuerpo de Cristo")+bubble(166,48,58,"Amén")},
+ {ph:"5. La celebración · Comunión",t:"Regresa al Santísimo",do:"Pon el copón sobre el corporal y ciérralo. Purifícate las manos. Haz una genuflexión, lleva el copón al sagrario, déjalo bien cerrado y haz otra genuflexión. Regresa y recoge el corporal y el purificador.",
+  sc:()=>ground+P(56,150,"me","stand","right")+copon(84,90)+arrow(98,150,160)+sagrario(190,144)},
+ {ph:"5. La celebración · Final",t:"Ave María y avisos",do:"Invita a rezar juntos un Ave María a la Virgen. Después, si hay, das los avisos: a qué hora es la celebración de mañana y qué actividades tendrá el grupo de Kairos.",
+  sc:()=>ground+crowd(20,3,"stand","pray")+P(184,150,"me","stand","pray")+bubble(100,16,124,"Dios te salve, María…")},
+ {ph:"5. La celebración · Final",t:"Bendición y despedida",do:"Te santiguas tú mismo, junto con todos, sin trazar la cruz sobre la gente.",who:"Tú dices",say:"El Señor nos bendiga, nos defienda de todo mal y nos lleve a la vida eterna.",resp:"Amén.",do2:"Y despides:",say2:"En el nombre del Señor, podemos ir en paz.",resp2:"Demos gracias a Dios.",tip:"Termina con el canto de salida, a la Virgen si es posible.",
+  sc:()=>ground+crowd(20,3,"stand","pray")+P(184,150,"me","stand","pray")+crossRays(184)+bubble(14,14,150,"El Señor nos bendiga")},
+ /* 6. Enfermos */
+ {ph:"6. Visita a enfermos",t:"Antes de ir",do:"Ve con un acompañante del grupo y lleva bien la dirección. Confirma que el enfermo quiere comulgar, no solo su familia, y que es católico. Toma el Santísimo justo antes, solo las formas que vas a usar, y ve directo a la casa.",note:"Si no hay teca, el manual dice llevar la hostia envuelta en un purificador, pegada al pecho.",
+  sc:()=>ground+bqTecaMe(70)+P(118,150,"fi","stand","pray")+arrow(140,180,160)+house(206,150)},
+ {ph:"6. Visita a enfermos",t:"En la casa del enfermo",do:"Pon el Santísimo en una mesita cerca del enfermo, con un mantel blanco. Haz el rito del manual, en las páginas 31 a 34: saludo, Yo confieso, el Evangelio del día, las peticiones, el Padre Nuestro, Éste es el Cordero de Dios y la comunión. Si le cuesta comulgar, puedes darle un fragmento con cuidado.",tip:"Quienes lo cuidan también pueden comulgar si lo piden.",
+  sc:()=>ground+bed()+mesita(186)+teca(186,98)+P(140,150,"me","stand","give")},
+ {ph:"6. Visita a enfermos",t:"Termina la visita",do:"Reza la oración por el enfermo y da la bendición santiguándote. Si sobra una hostia, haz lo que te dijo el Padre: regresarla directo al sagrario, o consumirla tú en la última casa y enjuagar la teca.",
+  sc:()=>ground+bed()+P(120,150,"me","stand","pray")+crossRays(120)},
+ /* 7. Cierre */
+ {ph:"7. Al terminar la misión",t:"El último día",do:"Antes de bajar de la sierra, haz con las hostias que sobren exactamente lo que te indicó el Padre. Si las regresas a El Cercado, se llevan con el mismo cuidado de la ida: teca al pecho, directo y sin dejarlas nunca solas.",
+  sc:()=>ground+bqMount+bqTruck(130)+lbl(70,40,"De regreso")},
+ {ph:"7. Al terminar la misión",t:"Entrega y da gracias",do:"En El Cercado, entrega al Padre lo que sobró y cuéntale cómo te fue: cuántas personas comulgaron y a qué enfermos visitaste. Y da gracias a Dios con tu equipo de Kairos por estos días.",tip:"El manual lo dice: este compromiso empieza en la misión, pero sigue en tu vida diaria.",
+  sc:()=>ground+church(56)+P(140,150,"me","stand","pray")+P(190,150,"fi","stand","pray")+bubble(110,18,104,"¡Gracias, Señor!")}
+];
+
 /* Retratos de las novenas: dibujos originales tipo estampa (no son fotos). */
 const NVS={claro:"#f2d2b4",medio:"#dcae86",moreno:"#8a5634"};
 const nvHead=(x,y,skin,o)=>{o=o||{};let s="";
@@ -3479,7 +3575,8 @@ function vMisiones(){
  <p class="lead">Guion para celebrar la Palabra con Comunión del <b>viernes 18 al martes 22 de diciembre</b>. Funciona sin internet. Color morado, <b>sin Gloria</b>; el <b>domingo 20</b> lleva segunda lectura y Credo.</p>
  <div class="warn-note"><b>Muy importante:</b> las hostias consagradas nunca se guardan en tu casa ni donde duermas. Pregunta al Padre dónde se reservan estos 5 días y haz solo lo que él te indique.</div>
  ${BIB.dlDone?"":`<button class="banner" onclick="go('biblia')"><span><b>Antes de subir: descarga la Biblia</b>Así podrás abrir las lecturas sin señal.</span><span class="arrow">→</span></button>`}
- <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0 6px"><button class="btn red" onclick="go('palabra')">Ver el rito completo</button><button class="btn ghost" onclick="go('ritual')">Ritual oficial</button><button class="btn ghost" onclick="go('lectio')">Lectio con los jóvenes</button></div>
+ <div style="margin:10px 0 4px">${mvBtn('boquillas','Video: de El Cercado a Boquillas, paso a paso')}</div>
+ <div class="row" style="gap:10px;flex-wrap:wrap;margin:10px 0 6px"><button class="btn ghost" onclick="go('palabra')">Ver el rito completo</button><button class="btn ghost" onclick="go('ritual')">Ritual oficial</button><button class="btn ghost" onclick="go('lectio')">Lectio con los jóvenes</button></div>
  <h2 style="font-size:1.3rem;margin:20px 0 8px">Cada día</h2>
  ${MIS_DIAS.map((x,i)=>`<details class="part misday" ${i===0?"open":""}><summary><b>${x.f.split(" ")[1]}</b><span>${x.f} · ${x.tema}</span><em>${x.dom?"Domingo":"Feria"}</em></summary>
   <div class="misbody"><div class="muted">${x.d}</div>
